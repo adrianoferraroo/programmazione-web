@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "titolo": "Viaggio in Giappone",
+    "tag": "Giappone",
+    "trendScore": 95,
+    "contenuto": "Il Giappone è un mix perfetto tra tradizione e tecnologia."
+  },
+  {
+    "id": 2,
+    "titolo": "Patagonia selvaggia",
+    "tag": "Argentina",
+    "trendScore": 88,
+    "contenuto": "La fine del mondo vista dai ghiacciai."
+  }
+]
