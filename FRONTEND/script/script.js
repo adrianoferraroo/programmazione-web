@@ -1,5 +1,3 @@
-/**/
-
 /* Chiamata/collegamento al backend Express tramite la rotta GET /api/articoli */
 fetch('http://localhost:3000/api/articoli')
     .then(response => response.json()) // Conversione della risposta del server in formato JSON
@@ -12,16 +10,31 @@ fetch('http://localhost:3000/api/articoli')
         articoli.forEach(articolo => {
             const card = document.createElement('div');
 
-            // Nella card venogno inseriti i dati dell'articolo
-            card.innerHTML = `
-                <h3>${articolo.titolo}</h3>
-                <p>Tag: ${articolo.tag}</p>
-                <p>Trend score: ${articolo.trendScore}</p>
-                <p>${articolo.contenuto}</p>
-            `;
+card.innerHTML = `
+    <h3>${articolo.titolo}</h3>
+    <p>Tag: ${articolo.tag}</p>
+    <p>Trend score: ${articolo.trendScore}</p>
+    <p>${articolo.contenuto}</p>
 
+   <!-- Questo bottone salva l'id dell'articolo dentro data-id -->
+    <!-- Quando lo clicchiamo useremo quell'id per chiedere il dettaglio al backend -->
+    <button class="btn-dettaglio-articolo" data-id="${articolo.id}">
+        Leggi articolo
+    </button>
+`;
             // Aggiungiamo la card al contenitore presente nella pagina
             contenitore.appendChild(card);
+
+            // Recuperiamo il bottone appena creato dentro la card
+const bottoneDettaglio = card.querySelector('.btn-dettaglio-articolo');
+
+// Quando clicchiamo il bottone, leggiamo l'id salvato in data-id
+bottoneDettaglio.addEventListener('click', () => {
+    const idArticolo = bottoneDettaglio.dataset.id;
+
+    // Con questo id chiamiamo la funzione che carica il singolo articolo
+    caricaDettaglioArticolo(idArticolo);
+});
         });
     })
     .catch(error => {
@@ -114,8 +127,6 @@ pulsantiDestinazione.forEach(pulsante => {
 
 /*-----------------------------------------------------------------------------*/
 
-/*----------------------------------------------------------------*/
-
 /* Chiamata al backend Express tramite la rotta POST /api/commenti */
 
 /* Collegamento con il form HTML usato per inviare un nuovo commento */
@@ -155,3 +166,90 @@ formCommento.addEventListener('submit', event => {
             console.error('Errore durante invio commento:', error);
         });
 });
+
+/*----------------------------------------------------------------*/
+
+/* Chiamata al backend Express tramite la rotta GET /api/status */
+
+/* Questa fetch serve per controllare se il backend è acceso e risponde correttamente */
+fetch('http://localhost:3000/api/status')
+    .then(response => response.json()) // Convertiamo la risposta del backend in JSON
+    .then(stato => {                   // Riceviamo l'oggetto mandato dal backend
+
+        // Collegamento con il paragrafo HTML dove mostreremo il messaggio
+        const messaggioBackend = document.getElementById('messaggio-backend');
+
+        // Inseriamo nella pagina il messaggio ricevuto dal backend
+        // Nel backend il messaggio si trova nella proprietà "message"
+        messaggioBackend.textContent = stato.message;
+    })
+    .catch(error => {
+        console.error('Errore nel controllo backend:', error);
+    });
+    /*----------------------------------------------------------------*/
+
+/* Chiamata al backend Express tramite la rotta GET /api/articoli/:id */
+
+/* Questa funzione riceve l'id di un articolo.
+   Esempio: se riceve 1, farà una richiesta a /api/articoli/1 */
+function caricaDettaglioArticolo(idArticolo) {
+
+    // Chiediamo al backend un solo articolo, usando il suo id
+    fetch(`http://localhost:3000/api/articoli/${idArticolo}`)
+        .then(response => response.json()) // Convertiamo la risposta in JSON
+        .then(articolo => {
+
+            // Collegamento con il contenitore HTML dove mostreremo il dettaglio
+            const contenitoreDettaglio = document.getElementById('contenuto-dettaglio-articolo');
+
+            // Inseriamo nella pagina i dati dell'articolo scelto
+            contenitoreDettaglio.innerHTML = `
+                <h3>${articolo.titolo}</h3>
+                <p>Tag: ${articolo.tag}</p>
+                <p>Trend score: ${articolo.trendScore}</p>
+                <p>${articolo.contenuto}</p>
+            `;
+        })
+        .catch(error => {
+            console.error('Errore nel caricamento dettaglio articolo:', error);
+        });
+}
+
+
+/*----------------------------------------------------------------*/
+
+/* Chiamata al backend Express tramite la rotta GET /api/commenti */
+
+/* Questa funzione carica tutti i commenti gia presenti nel backend.
+   La usiamo sia quando si apre la pagina, sia dopo aver inviato un nuovo commento. */
+function caricaCommenti() {
+    fetch('http://localhost:3000/api/commenti')
+        .then(response => response.json()) // Convertiamo la risposta del backend in JSON
+        .then(commenti => {                // Riceviamo l'array dei commenti dal backend
+
+            // Collegamento con il contenitore HTML dove mostreremo i commenti
+            const contenitoreCommenti = document.getElementById('lista-commenti');
+
+            // Svuotiamo il contenitore per evitare commenti duplicati
+            contenitoreCommenti.innerHTML = '';
+
+            // Per ogni commento ricevuto creiamo una piccola card HTML
+            commenti.forEach(commento => {
+                const card = document.createElement('div');
+
+                card.innerHTML = `
+                    <h3>${commento.autore}</h3>
+                    <p>Articolo ID: ${commento.articoloId}</p>
+                    <p>${commento.testo}</p>
+                `;
+
+                contenitoreCommenti.appendChild(card);
+            });
+        })
+        .catch(error => {
+            console.error('Errore nel caricamento commenti:', error);
+        });
+}
+
+/* Carichiamo i commenti appena la pagina viene aperta */
+caricaCommenti();
