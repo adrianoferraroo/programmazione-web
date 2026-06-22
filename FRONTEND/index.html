@@ -4,76 +4,52 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"> 
 
     <!-- con defer il js aspetta che la pagina index.html finisca di essere caricata dal browser-->
     <script src="script/script.js" defer></script>
 
-    <title>World Traveler</title>
+    <title>Adventure On The Road - viaggio alla scoperta di nuovi paesi e culture</title>
 </head>
 <body>
 
-<header></header>
-<main></main>
+<header id="header" class="header-main">
+    <div class="container">
+        
+        <div class="logo">
+            <img src="assets/icons/logo.png" alt="Travel World">
+            <span>Adventure On The Road</span>
+        </div>
+
+        <nav id="navigation">
+            <ul class="nav-links">
+                <li class="nav-item"><a href="#" class="nav-active">HOME</a></li> <!-- MODIFICA-->
+                <li class="nav-item"><a href="#">BLOG</a></li>
+                <li class="nav-item dropdown">
+                <a href="#">DESTINATIONS ▾</a>
+                </li>
+                <li class="nav-item"><a href="#">ABOUT</a></li>
+                <li class="nav-item"><a href="#">CONTACT</a></li>
+            </ul>
+        </nav>
+
+        <div class="search-icon">
+            <i class="fas fa-search" alt="cerca"></i>
+        </div>
+
+    </div>
+</header>
+
+
+<main>
+
+
+
+</main>
+
+
+
 <footer></footer>
-
-
-    <!-- Contenitore che si collega ai "dati degli articoli" -->
-    <section id="articoli">
-        <h2>Articoli di viaggio</h2>
-        <div id="lista-articoli"></div>
-    </section>
-
-    <!-- Contenitore degli "articoli in trend" -->
-     <section id="trend">
-        <h2>Articoli in trend</h2>
-        <div id="lista-articoli-trend"></div>
-    </section>
-
-
-    <!-- Contenitore degli "articoli filtrati per destinazione/tag" -->
-    <section id="destinazioni">
-        <h2>Articoli per destinazione</h2>
-        <!-- Pulsanti che rappresentano i tag disponibili nel file articoli.json -->
-        <button class="btn-destinazione" data-tag="Giappone">Giappone</button>
-        <button class="btn-destinazione" data-tag="Brasile">Brasile</button>
-    <!-- Qui verranno mostrati gli articoli filtrati in base al tag scelto -->
-    <div id="lista-articoli-destinazione"></div>
-</section>
-
-
-
-<!-- Contenitore dei commenti -->
-<section id="commenti">
-    <h2>Commenti</h2>
-    <!-- Qui verranno mostrati i commenti ricevuti dal backend -->
-    <div id="lista-commenti"></div>
-    <!-- Form per inviare un nuovo commento al backend -->
-    <form id="form-commento">
-        <input type="number" id="commento-articolo-id" placeholder="ID articolo" required>
-        <input type="text" id="commento-autore" placeholder="Il tuo nome" required>
-        <textarea id="commento-testo" placeholder="Scrivi un commento" required></textarea>
-        <button type="submit">Invia commento</button>
-    </form>
-</section>
-
-<!-- Contenitore per controllare se il backend è attivo -->
-<section id="stato-backend">
-    <h2>Stato backend</h2>
-    <!-- Qui verrà scritto il messaggio ricevuto dal backend -->
-    <p id="messaggio-backend">Controllo backend in corso...</p>
-</section>
-
-
-<!-- Contenitore per mostrare il dettaglio di un singolo articolo -->
-<section id="dettaglio-articolo">
-    <h2>Dettaglio articolo</h2>
-
-    <!-- Qui verrà inserito l'articolo scelto cliccando sul bottone "Leggi articolo" -->
-    <div id="contenuto-dettaglio-articolo"></div>
-</section>
-
-
-
 
 </body>
 </html>

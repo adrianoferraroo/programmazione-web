@@ -1,0 +1,92 @@
+/* --- Reset base per evitare spazi bianchi indesiderati --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family:  sans-serif, 'Montserrat'; /* Il font moderno che abbiamo scelto */
+}
+
+/* --- Container: mantiene il contenuto centrato e non troppo largo --- */
+.container {
+    max-width: 1200px;
+    height: 80px;
+    margin: 0 auto; /* Centra il blocco nella pagina */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0px;            /*Lo teniamo per dopo. Potrebbe servire*/
+} 
+
+/**/
+.nav-item a.nav-active {
+    color: #ff8A65;/* Inserisci qui il codice del tuo colore rosso/arancio */
+    font-weight: bold; /* Opzionale: puoi renderlo anche più marcato */
+}   
+
+/* --- Header --- */
+.header-main {
+    background-color: #1a1a1a;
+    width: 100%;
+}
+
+/* --- Logo (Immagine + Testo) --- */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo img {
+    height: 80px; /* Altezza fissa per bilanciare il logo */
+    width: auto;
+}
+
+.logo span {
+    color: white;
+    font-size: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/*NAVBAR*/
+
+/* 1. Allinea le voci del menu in orizzontale */
+.nav-links {
+    list-style: none; /* Rimuove i pallini dell'elenco */
+    display: flex;    /* Attiva il layout flessibile */
+    gap: 30px;        /* Spazio tra le voci */
+}
+
+/* 2. Stile dei blocchi (nav-item) */
+.nav-item a {
+    text-decoration: none;
+    color: #ffffff; /* Colore del testo */
+    font-weight: 600;
+    font-size: 14px;
+    padding: 10px 0;
+    transition: color 0.3s ease;
+}
+
+#color{
+    color:red;    /*modifica*/
+}
+
+/* 3. Effetto al passaggio del mouse */
+.nav-item a:hover {
+    color: #ff6600; /* Il colore cambia quando passi sopra */
+}
+
+/* 4. Gestione specifica per il dropdown */
+.dropdown {
+    cursor: pointer;
+}
+
+/* --- Icona Ricerca --- */
+.search-icon {
+    color: white;
+    cursor: pointer;
+    font-size: 20px;
+}
