@@ -111,3 +111,47 @@ pulsantiDestinazione.forEach(pulsante => {
             });
     });
 });
+
+/*-----------------------------------------------------------------------------*/
+
+/*----------------------------------------------------------------*/
+
+/* Chiamata al backend Express tramite la rotta POST /api/commenti */
+
+/* Collegamento con il form HTML usato per inviare un nuovo commento */
+const formCommento = document.getElementById('form-commento');
+
+formCommento.addEventListener('submit', event => {
+    // Evita che il form ricarichi la pagina automaticamente
+    event.preventDefault();
+
+    // Creiamo l'oggetto che verrà inviato al backend
+    // I nomi articoloId, autore e testo devono corrispondere a quelli usati nel file commenti.json
+    const nuovoCommento = {
+        articoloId: parseInt(document.getElementById('commento-articolo-id').value),
+        autore: document.getElementById('commento-autore').value,
+        testo: document.getElementById('commento-testo').value
+    };
+
+    // Invio del nuovo commento al backend
+    fetch('http://localhost:3000/api/commenti', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(nuovoCommento)
+    })
+        .then(response => response.json()) // Conversione della risposta in JSON
+        .then(commentoCreato => {
+            console.log('Commento creato:', commentoCreato);
+
+            // Puliamo i campi del form dopo l'invio
+            formCommento.reset();
+
+            // Ricarichiamo la lista commenti per mostrare anche quello appena inserito
+            caricaCommenti();
+        })
+        .catch(error => {
+            console.error('Errore durante invio commento:', error);
+        });
+});
