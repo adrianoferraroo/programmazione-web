@@ -2,36 +2,54 @@ const express = require('express'); //chiamata alla libreria express (ricerca de
 const fs = require('fs');  // "Modulo nativo" di Node necessario a leggere file (chiave)
 const app = express(); // creazione dell'istanza (server)
 const PORT = 3000;   // porta di comunicazione 
-app.use(express.json()); /* Middleware che analizza (parse) il corpo delle richieste 
-                            in arrivo in formato JSON e lo rende disponibile in req.body*/
+app.use(express.json()); 
+/* Middleware che analizza (parse) il corpo (body) delle richieste HTTP 
+inviate in formato JSON, trasformandolo in un oggetto JavaScript disponibile in req.body*/
 
 /*-------------------------------------------------------------------------*/
+
 // Rotta GET per ottenere gli articoli in trend
 app.get('/api/articoli/trending', (req, res) => {
-    // Leggiamo tutti gli articoli dal file JSON usato come database della demo
     fs.readFile('./articoli.json', 'utf8', (err, data) => {
         if (err) {
             return res.status(500).json({ error: "Errore durante la lettura dei dati" });
         }
+try {
+    // Conversione contenuto del file da stringa JSON ad array JavaScript
+    const articoli = JSON.parse(data);
 
-        try {
-            // Conversione contenuto del file da stringa JSON ad array JavaScript
-            const articoli = JSON.parse(data);
+    // Ordinamento degli articoli dal trendScore piu' alto al piu' basso
+    // e selezione dei primi 10 risultati
+    const articoliInTrend = articoli
+        .sort((a, b) => {
+            if (a.trendScore < b.trendScore) {
+                return 1;
+            }
 
-            // Ordinamento degli articoli dal trendScore piu' alto al piu' basso
-            // e selezione dei primi 10 risultati
-            const articoliInTrend = articoli
-                .sort((a, b) => b.trendScore - a.trendScore)
-                .slice(0, 10);
+            if (a.trendScore > b.trendScore) {
+                return -1;
+            }
 
-            // Invio al client degli articoli ordinati per popolarita'
-            res.json(articoliInTrend);
-        } catch (error) {
-            res.status(500).json({ error: "Formato JSON non valido" });
+            return 0;
+        })
+        .slice(0, 10);
+
+    // Invio al client degli articoli ordinati per popolarita'
+    res.json(articoliInTrend);
+} catch (error) {
+     res.status(500).json({ error: "Formato JSON non valido" });
         }
     });
 });
 
+/* VERSIONE PRECEDENTE (più compatta):
+   
+   .sort((a, b) => b.trendScore - a.trendScore)
+   
+   - Sfrutta il fatto che sottraendo il punteggio di 'a' da 'b' si ottiene 
+     automaticamente un valore positivo, negativo o zero, rendendo il 
+     confronto immediato in una sola riga.
+*/
 /*-------------------------------------------------------------------------*/
 
 
@@ -45,7 +63,8 @@ app.get('/api/articoli', (req, res) => {
                                         (apre il testo e lo legge - parsing)*/
     });
 });
-/*---------------------------------------------------------------------*/
+
+/*-------------------------------------------------------------------------*/
 
 
 
@@ -74,10 +93,9 @@ app.get('/api/articoli/:id', (req, res) => {
     });
 });
 
-/*---------------------------------------------------------------------------*/
+/*-------------------------------------------------------------------------*/
 
-// 1. GET: Legge i commenti (provenienti dal file json)
-
+// Rotta GET per leggere tutti i commenti
 app.get('/api/commenti', (req, res) => {
     // fs.readFile legge il file in modo asincrono (non blocca il server mentre cerca i dati)
     fs.readFile('./commenti.json', 'utf8', (err, data) => {
@@ -91,13 +109,13 @@ app.get('/api/commenti', (req, res) => {
     });
 });
 
-// 2. POST: Aggiunge un nuovo commento
+/*-------------------------------------------------------------------------*/
+
+// Rotta POST per aggiungere un nuovo commento
 
 app.post('/api/commenti', (req, res) => {
 
-
-    // 1. Recuperiamo il nuovo commento inviato dal frontend tramite il corpo della richiesta (req.body)
-
+    // Recuperiamo il nuovo commento inviato dal frontend tramite il corpo della richiesta (req.body)
     const nuovoCommento = req.body; // I dati arrivano dal frontend
 
     fs.readFile('./commenti.json', 'utf8', (err, data) => {
@@ -118,15 +136,11 @@ app.post('/api/commenti', (req, res) => {
     });
 
 });
-
 /*-------------------------------------------------------------------------*/
 
-
-
-/* app.listen mette il server in ascolto sulla porta indicata, 
-in attesa che arrivi una richiesta da parte del client. (il server è pronto) */
+// Avvio del server
 app.listen(PORT, () => {
-    console.log(`Server attivo su http://localhost:${PORT}`); 
+    console.log(`Server attivo su http://localhost:${PORT}`);
 });
 
 
