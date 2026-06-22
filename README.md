@@ -54,12 +54,57 @@ Questa divisione permette di distinguere cio' che viene effettivamente implement
 
 ## Rotte architettura REST
 
+
 Home / Articoli              =>  GET /api/articoli                 (done)
 Pagina dell'articolo         =>  GET /api/articoli/:id             (done)
-Blog in trend                =>  GET /api/articoli/trending
-Destinazioni / filtri        =>  GET /api/articoli?tag=...
-Commenti visibili            =>  GET /api/commenti                 
-Nuovo commento               =>  POST /api/commenti                
+Articoli in trend            =>  GET /api/articoli/trending        (done)
+Destinazioni / filtri        =>  GET /api/articoli?tag=...         (done)
+Commenti visibili            =>  GET /api/commenti                 (done)
+Nuovo commento               =>  POST /api/commenti                (done)
 Registrazione visitatore     =>  POST /api/utenti
-Controllo backend            =>  GET /api/status
+Controllo backend            =>  GET /api/status                   (done)
 
+
+
+## Logica Delle Rotte (in breve)
+
+### Home / Articoli - GET /api/articoli
+
+Questa rotta legge il file `articoli.json` e restituisce tutti gli articoli presenti nella demo.  
+Viene usata dalla home page per mostrare i contenuti principali del sito.
+
+### Pagina Dell'Articolo - GET /api/articoli/:id
+
+Questa rotta permette di recuperare un singolo articolo tramite il suo `id`.  
+Il backend legge tutti gli articoli, cerca quello con l'id richiesto nell'URL e lo restituisce al client.  
+Se l'articolo non esiste, viene restituito un errore `404`.
+
+### Articoli In Trend - GET /api/articoli/trending
+
+Questa rotta legge gli articoli e li ordina in base al campo `trendScore`.  
+Gli articoli con punteggio piu' alto vengono mostrati per primi, simulando una sezione di contenuti in trend.
+
+### Destinazioni / Filtri - GET /api/articoli?tag=...
+
+Questa rotta usa la stessa struttura di `GET /api/articoli`, ma permette di filtrare i risultati tramite un tag.  
+Per esempio, cercando `?tag=Giappone`, il backend restituisce solo gli articoli collegati a quella destinazione.
+
+### Commenti Visibili - GET /api/commenti
+
+Questa rotta legge il file `commenti.json` e restituisce tutti i commenti salvati.  
+Viene usata per mostrare nella pagina i commenti lasciati dai visitatori.
+
+### Nuovo Commento - POST /api/commenti
+
+Questa rotta riceve un nuovo commento dal frontend tramite `req.body`.  
+Il backend legge i commenti esistenti, aggiunge il nuovo commento, assegna un id e riscrive il file `commenti.json`.
+
+### Registrazione Visitatore - POST /api/utenti
+
+Questa rotta e' prevista come sviluppo successivo.  
+Servira' per simulare la registrazione di un visitatore e salvare i dati in un file JSON dedicato.
+
+### Controllo Backend - GET /api/status
+
+Questa rotta serve per verificare che il server Express sia attivo.  
+Restituisce una risposta semplice in formato JSON, utile per controllare rapidamente il funzionamento del backend.
