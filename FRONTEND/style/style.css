@@ -314,3 +314,33 @@ main {
 .image-gallery a:hover img {
     transform: scale(1.1); /* Zoom del 10% */
 }
+
+
+/*-------------------------------*/
+
+/*Sezione "about us"*/
+
+.about-section {
+    background-color: #ffffff;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.about-container {
+    max-width: 800px; /* Testo più stretto per facilitare la lettura */
+    margin: 0 auto;
+}
+
+.about-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 25px;
+    color: #1a1a1a;
+    text-transform: uppercase;
+}
+
+.about-section p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: #444;
+    margin-bottom: 20px;
+}

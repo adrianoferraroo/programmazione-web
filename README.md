@@ -1,6 +1,6 @@
-# World Traveler (idea del progetto)
+# Adventure On The Road (idea del progetto)
 
-Travel World e' una demo di piattaforma social dedicata agli articoli di blog di viaggio.
+Adventure On The Road e' una demo di piattaforma social dedicata agli articoli di blog di viaggio.
 
 L'idea e' quella di creare un progetto scalabile: una prima versione semplice e funzionante, pensata per rispettare i tempi e i requisiti dell'esame, ma progettata in modo da poter essere ampliata in futuro.
 
