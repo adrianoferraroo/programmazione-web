@@ -1,3 +1,4 @@
+/* Layout a due colonne principali */
 .blog-layout {
     display: flex;
     gap: 40px;
@@ -7,18 +8,30 @@
 }
 
 .blog-column {
-    flex: 1;
+    flex: 1; /* Entrambe le colonne occupano lo stesso spazio */
 }
 
-.blog-images {
+/* --- GALLERIA SINISTRA (3 foto in riga) --- */
+#articoli .blog-images {
     display: flex;
-    gap: 15px;
-    margin-bottom: 25px;
+    gap: 10px; /* Spazio tra le 3 foto */
 }
 
-.blog-images img {
-    width: 100%;
-    height: 180px;
+#articoli .blog-images img {
+    flex: 1; /* Dividono lo spazio in 3 parti uguali */
+    height: 120px; /* Altezza fissa per le miniature */
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* --- IMMAGINE DESTRA (Trend - 1 foto grande) --- */
+#trend .blog-images {
+    display: block;
+}
+
+#trend .blog-images img {
+    width: 100%; /* Occupa tutta la larghezza della colonna */
+    height: 300px; /* Più alta per risaltare */
     object-fit: cover;
     border-radius: 10px;
 }

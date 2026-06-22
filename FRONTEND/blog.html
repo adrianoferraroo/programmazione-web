@@ -4,48 +4,38 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Adventures of our traveler</title>
-
     <link rel="stylesheet" href="style/blog.css">
-
+    
     <script src="script/articoli.js" defer></script>
     <script src="script/trending.js" defer></script>
 </head>
 <body>
-    <header></header>
+    <h1>Adventures of our traveler</h1>
 
-    <main>
-        <h1>Adventures of our traveler</h1>
+    <section class="blog-layout">
 
-        <!-- Contenitore generale a due colonne -->
-        <section class="blog-layout">
+        <section id="articoli" class="blog-column">
+            <h2>Articoli di viaggio</h2>
+            
+            <div class="blog-images">
+                <img src="assets/image/foto1.jpg" alt="Foto viaggio 1">
+                <img src="assets/image/foto6.jpg" alt="Foto viaggio 6">
+                <img src="assets/image/foto7.jpg" alt="Foto viaggio 7">
+            </div>
 
-            <!-- Colonna sinistra: tutti gli articoli -->
-            <section id="articoli" class="blog-column">
-                <h2>Top adventures</h2>
-
-                <div class="blog-images">
-                    <img src="assets/image/foto1.jpg" alt="Foto viaggio 1">
-                    <img src="assets/image/foto6.jpg" alt="Foto viaggio 6">
-                    <img src="assets/image/foto7.jpg" alt="Foto viaggio 7">
-                </div>
-
-                <div id="lista-articoli"></div>
-            </section>
-
-            <!-- Colonna destra: articoli in trend -->
-            <section id="trend" class="blog-column">
-                <h2>Articoli in trend</h2>
-
-                <div class="blog-images">
-                    <img src="assets/image/foto2.jpg" alt="Foto viaggio 2">
-                </div>
-
-                <div id="lista-articoli-trend"></div>
-            </section>
-
+            <div id="lista-articoli"></div>
         </section>
-    </main>
 
-    <footer></footer>
+        <section id="trend" class="blog-column">
+            <h2>Articoli in trend</h2>
+            
+            <div class="blog-images">
+                <img src="assets/image/foto2.jpg" alt="Foto viaggio 2">
+            </div>
+
+            <div id="lista-articoli-trend"></div>
+        </section>
+
+    </section>
 </body>
 </html>

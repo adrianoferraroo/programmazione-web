@@ -3,9 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+     <link rel="stylesheet" href="style/destinazioni.css">
+    <title>Esplora il Mondo</title>
+    <style>
+        .hero-img { width: 100%; height: 300px; object-fit: cover; }
+        .filtri-container { margin: 20px 0; }
+        .btn-destinazione { padding: 10px 20px; cursor: pointer; margin-right: 10px; }
+        #lista-articoli-destinazione { margin-top: 20px; border-top: 2px solid #eee; padding-top: 20px; }
+    </style>
 </head>
 <body>
-    
+
+    <img src="assets/image/world.png" alt="Mappa del mondo" class="hero-img">
+
+    <section id="destinazioni">
+        <h2>Articoli per destinazione</h2>
+        <p>Seleziona un paese per scoprire le avventure dei nostri viaggiatori:</p>
+        
+        <div class="filtri-container">
+            <button class="btn-destinazione" data-tag="Giappone">Giappone</button>
+            <button class="btn-destinazione" data-tag="Brasile">Brasile</button>
+            <button class="btn-destinazione" data-tag="Islanda">Islanda</button>
+        </div>
+
+        <div id="lista-articoli-destinazione">
+            <p>Seleziona una destinazione per iniziare a esplorare.</p>
+        </div>
+    </section>
+
+    <script src="script/filtri.js" defer></script>
 </body>
 </html>
