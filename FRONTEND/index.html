@@ -8,6 +8,7 @@
 
     <!-- con defer il js aspetta che la pagina index.html finisca di essere caricata dal browser-->
     <script src="script/script.js" defer></script>
+    <script src="script/history-slider.js" defer></script>
 
     <title>Adventure On The Road - viaggio alla scoperta di nuovi paesi e culture</title>
 </head>
@@ -64,14 +65,31 @@
     <div class="history-container">
         
         <div class="history-gallery">
-            <img src="assets/image/foto1.jpg" alt="Foto viaggio 1">
-            <img src="assets/image/foto2.jpg" alt="Foto viaggio 2">
-            <img src="assets/image/foto3.jpg" alt="Foto viaggio 3">
-        </div>
+            <button class="history-slider-button history-slider-prev" type="button" aria-label="Foto precedente">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+
+            <div class="history-slider-track"> <!-- contenitore immagini -->
+                <img src="assets/image/foto1.jpg" alt="Foto viaggio 1">
+                <img src="assets/image/foto2.jpg" alt="Foto viaggio 2">
+                <img src="assets/image/foto3.jpg" alt="Foto viaggio 3">
+            </div>
+
+            <button class="history-slider-button history-slider-next" type="button" aria-label="Foto successiva">
+                <i class="fas fa-chevron-right"></i>   <!-- pulsanti per scorrere a destra o sinistra-->
+            </button>
+
+            <div class="history-slider-dots" aria-label="Selezione foto"></div>
+        </div>   <!-- Contenitore vuoto: JavaScript inserisce qui i pallini dello slider -->
 
         <div class="history-text">
-            <h2>History</h2>
-            <p>Qui inserirai la descrizione del tuo progetto di viaggio. Racconta la tua storia...</p>
+            <h2>Hi Traveler!!</h2>
+            <p>
+        Condividi momenti unici all'interno della nostra community mostrandoci un tuo articolo 
+        e tips per il viaggio: aggiungi tag per specificare la destinazione e fai amicizia 
+        con altri viaggiatori!
+    </p>
+    <a href="#" class="join-button">UNISCITI ALLA COMMUNITY</a>
         </div>
 
     </div>

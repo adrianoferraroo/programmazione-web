@@ -191,15 +191,82 @@ main {
 
 /* 3. Stile galleria immagini */
 .history-gallery {
+    /* La galleria diventa il riquadro visibile dello slider */
+    position: relative;
     display: flex;         /* Anche la galleria sarà un flex per gestire le immagini */
     overflow: hidden;      /* Nasconde le immagini che eccedono il contenitore */
+    aspect-ratio: 4 / 3;   /* Mantiene proporzioni stabili per tutte le foto */
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1); /* Leggera ombra per dare profondità */
+}
+
+.history-slider-track {
+    /* Questo e' il "nastro" che contiene le immagini una accanto all'altra */
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s ease; /* Rende morbido lo scorrimento tra una foto e l'altra */
 }
 
 .history-gallery img {
+    flex: 0 0 100%;        /* Ogni immagine occupa tutta la larghezza della galleria */
     width: 100%;           /* L'immagine si adatta alla larghezza del contenitore */
-    height: auto;
-    border-radius: 10px;   /* Angoli arrotondati per un look moderno */
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1); /* Leggera ombra per dare profondità */
+    height: 100%;
+    object-fit: cover;     /* Riempie il riquadro senza deformare la foto */
+}
+
+.history-slider-button {
+    /* Frecce sopra la foto, posizionate al centro in verticale */
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    color: white;
+    background-color: rgba(0, 0, 0, 0.45);
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: background-color 0.3s ease;
+}
+
+.history-slider-button:hover {
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+.history-slider-prev {
+    left: 14px;
+}
+
+.history-slider-next {
+    right: 14px;
+}
+
+.history-slider-dots {
+    /* Contenitore dei pallini creati da JavaScript */
+    position: absolute;
+    left: 50%;
+    bottom: 16px;
+    z-index: 2;
+    display: flex;
+    gap: 8px;
+    transform: translateX(-50%);
+}
+
+.history-slider-dot {
+    /* Stile del singolo pallino */
+    width: 10px;
+    height: 10px;
+    border: none;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+}
+
+.history-slider-dot.active {
+    /* Pallino evidenziato quando la foto corrispondente e' visibile */
+    background-color: #ff8A65;
 }
 
 /* 4. Stile testo */
