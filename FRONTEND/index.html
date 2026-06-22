@@ -7,8 +7,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"> 
 
     <!-- con defer il js aspetta che la pagina index.html finisca di essere caricata dal browser-->
-    <script src="script/script.js" defer></script>
     <script src="script/history-slider.js" defer></script>
+    <script src="script/commenti.js" defer></script>
 
     <title>Adventure On The Road - viaggio alla scoperta di nuovi paesi e culture</title>
 </head>
@@ -142,6 +142,22 @@
         </p>
     </div>
 </article>
+
+<!-- Sezione commenti connessa al backend-->
+ <!-- Contenitore dei commenti -->
+<section id="commenti">
+    <h2>Commenti</h2>
+    <!-- Qui verranno mostrati i commenti ricevuti dal backend -->
+    <div id="lista-commenti"></div>
+    <!-- Form per inviare un nuovo commento al backend -->
+    <form id="form-commento">
+        <input type="number" id="commento-articolo-id" placeholder="ID articolo" required>
+        <input type="text" id="commento-autore" placeholder="Il tuo nome" required>
+        <textarea id="commento-testo" placeholder="Scrivi un commento" required></textarea>
+        <button type="submit">Invia commento</button>
+    </form>
+</section>
+
 </main>
 
 

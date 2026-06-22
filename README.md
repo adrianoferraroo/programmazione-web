@@ -108,3 +108,8 @@ Servira' per simulare la registrazione di un visitatore e salvare i dati in un f
 
 Questa rotta serve per verificare che il server Express sia attivo.  
 Restituisce una risposta semplice in formato JSON, utile per controllare rapidamente il funzionamento del backend.
+
+
+### Siti d'ispirazione
+- https://theworldtravelguy.com/
+- https://www.worldpackers.com/
