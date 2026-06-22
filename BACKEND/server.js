@@ -6,6 +6,17 @@ app.use(express.json());
 /* Middleware che analizza (parse) il corpo (body) delle richieste HTTP 
 inviate in formato JSON, trasformandolo in un oggetto JavaScript disponibile in req.body*/
 
+
+/*----------------------------------------------------------------------*/
+
+// IMPORTANTE
+// Middleware CORS: permette al frontend su Live Server di comunicare con il backend Express
+app.use((req, res, next) => {
+    res.header("Access-Control-Allow-Origin", "*");
+    res.header("Access-Control-Allow-Methods", "GET, POST");
+    res.header("Access-Control-Allow-Headers", "Content-Type");
+    next();
+});
 /*-----------------------------------------------------------------------*/
 
 // Rotta GET di controllo per verificare che il backend sia attivo (importante)
