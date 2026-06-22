@@ -2,7 +2,8 @@ const express = require('express'); //chiamata alla libreria express (ricerca de
 const fs = require('fs');  // "Modulo nativo" di Node necessario a leggere file (chiave)
 const app = express(); // creazione dell'istanza (server)
 const PORT = 3000;   // porta di comunicazione 
-
+app.use(express.json()); /* Middleware che analizza (parse) il corpo delle richieste 
+                            in arrivo in formato JSON e lo rende disponibile in req.body*/
 
 /*-------------------------------------------------------------------------*/
 // Rotta GET per ottenere gli articoli in trend
@@ -14,12 +15,16 @@ app.get('/api/articoli/trending', (req, res) => {
         }
 
         try {
+            // Conversione contenuto del file da stringa JSON ad array JavaScript
             const articoli = JSON.parse(data);
 
+            // Ordinamento degli articoli dal trendScore piu' alto al piu' basso
+            // e selezione dei primi 10 risultati
             const articoliInTrend = articoli
                 .sort((a, b) => b.trendScore - a.trendScore)
                 .slice(0, 10);
 
+            // Invio al client degli articoli ordinati per popolarita'
             res.json(articoliInTrend);
         } catch (error) {
             res.status(500).json({ error: "Formato JSON non valido" });
@@ -28,7 +33,7 @@ app.get('/api/articoli/trending', (req, res) => {
 });
 
 /*-------------------------------------------------------------------------*/
-app.use(express.json());
+
 
 // Rotta GET per tutti gli articoli (gestione delle richieste)
 app.get('/api/articoli', (req, res) => {
