@@ -6,6 +6,16 @@ app.use(express.json());
 /* Middleware che analizza (parse) il corpo (body) delle richieste HTTP 
 inviate in formato JSON, trasformandolo in un oggetto JavaScript disponibile in req.body*/
 
+/*-----------------------------------------------------------------------*/
+
+// Rotta GET di controllo per verificare che il backend sia attivo (importante)
+app.get('/api/status', (req, res) => {
+    res.json({
+        status: "ok",
+        message: "Backend Travel World attivo"
+    });
+});
+
 /*-------------------------------------------------------------------------*/
 
 // Rotta GET per ottenere gli articoli in trend
