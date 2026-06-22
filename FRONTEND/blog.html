@@ -3,20 +3,49 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Adventures of our traveler</title>
+
+    <link rel="stylesheet" href="style/blog.css">
+
+    <script src="script/articoli.js" defer></script>
+    <script src="script/trending.js" defer></script>
 </head>
 <body>
     <header></header>
+
     <main>
         <h1>Adventures of our traveler</h1>
-            <!-- Contenitore che si collega ai "dati degli articoli" --><section id="articoli">
-        <section>
-            <h2>Top adventures</h2>
-        </section>
-        
-    </section>
 
+        <!-- Contenitore generale a due colonne -->
+        <section class="blog-layout">
+
+            <!-- Colonna sinistra: tutti gli articoli -->
+            <section id="articoli" class="blog-column">
+                <h2>Top adventures</h2>
+
+                <div class="blog-images">
+                    <img src="assets/image/foto1.jpg" alt="Foto viaggio 1">
+                    <img src="assets/image/foto6.jpg" alt="Foto viaggio 6">
+                    <img src="assets/image/foto7.jpg" alt="Foto viaggio 7">
+                </div>
+
+                <div id="lista-articoli"></div>
+            </section>
+
+            <!-- Colonna destra: articoli in trend -->
+            <section id="trend" class="blog-column">
+                <h2>Articoli in trend</h2>
+
+                <div class="blog-images">
+                    <img src="assets/image/foto2.jpg" alt="Foto viaggio 2">
+                </div>
+
+                <div id="lista-articoli-trend"></div>
+            </section>
+
+        </section>
     </main>
+
     <footer></footer>
 </body>
 </html>
