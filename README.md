@@ -1,4 +1,4 @@
-# Travel World (idea del progetto)
+# World Traveler (idea del progetto)
 
 Travel World e' una demo di piattaforma social dedicata agli articoli di blog di viaggio.
 
