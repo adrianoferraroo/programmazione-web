@@ -282,3 +282,35 @@ main {
     line-height: 1.8;
     color: #555;
 }
+
+/*------------------------------------*/
+
+/* --- Sezione "start your adventures" --- */
+
+/* 1. Il contenitore padre che mette le immagini una accanto all'altra */
+.image-gallery {
+    display: flex;       /* Attiva Flexbox */
+    gap: 20px;           /* Spazio tra le due immagini */
+    margin-top: 30px;    /* Spazio rispetto al testo superiore */
+}
+
+/* 2. Ogni link (che contiene l'immagine) prende metà larghezza */
+.image-gallery a {
+    flex: 1;             /* Ogni immagine occupa il 50% dello spazio */
+    overflow: hidden;    /* Fondamentale per l'effetto zoom */
+    border-radius: 12px; /* Angoli arrotondati */
+}
+
+/* 3. Stile delle immagini dentro i link */
+.image-gallery img {
+    width: 100%;         /* L'immagine riempie tutto il suo contenitore */
+    height: 300px;       /* Altezza fissa per mantenere uniformità */
+    object-fit: cover;   /* Taglia l'immagine senza deformarla per riempire il rettangolo */
+    transition: transform 0.5s ease; /* Transizione fluida per l'effetto zoom */
+    display: block;      /* Elimina spazi bianchi sotto l'immagine */
+}
+
+/* 4. Effetto Zoom al passaggio del mouse (molto elegante) */
+.image-gallery a:hover img {
+    transform: scale(1.1); /* Zoom del 10% */
+}
