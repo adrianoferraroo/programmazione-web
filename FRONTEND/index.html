@@ -36,9 +36,31 @@
         <!-- Pulsanti che rappresentano i tag disponibili nel file articoli.json -->
         <button class="btn-destinazione" data-tag="Giappone">Giappone</button>
         <button class="btn-destinazione" data-tag="Brasile">Brasile</button>
-
     <!-- Qui verranno mostrati gli articoli filtrati in base al tag scelto -->
     <div id="lista-articoli-destinazione"></div>
+</section>
+
+
+
+<!-- Contenitore dei commenti -->
+<section id="commenti">
+    <h2>Commenti</h2>
+    <!-- Qui verranno mostrati i commenti ricevuti dal backend -->
+    <div id="lista-commenti"></div>
+    <!-- Form per inviare un nuovo commento al backend -->
+    <form id="form-commento">
+        <input type="number" id="commento-articolo-id" placeholder="ID articolo" required>
+        <input type="text" id="commento-autore" placeholder="Il tuo nome" required>
+        <textarea id="commento-testo" placeholder="Scrivi un commento" required></textarea>
+        <button type="submit">Invia commento</button>
+    </form>
+</section>
+
+<!-- Contenitore per controllare se il backend è attivo -->
+<section id="stato-backend">
+    <h2>Stato backend</h2>
+    <!-- Qui verrà scritto il messaggio ricevuto dal backend -->
+    <p id="messaggio-backend">Controllo backend in corso...</p>
 </section>
 
 </body>
