@@ -112,7 +112,13 @@ body {
     width: 100%;        /*Per coprire lo spazio del contenitore*/
     height: 100%;
     object-fit: cover; /* Fondamentale: copre l'area senza deformarsi */
-    /*z-index: -1;*/
+    z-index: -1;        /* importante  */
+    /* 
+   Gestione livelli Hero: 
+   Ho usato z-index: -1 per il video così da tenerlo come sfondo, 
+   mentre il testo (hero-content) resta in primo piano. 
+   Fondamentale per far sì che il video non copra il titolo e il bottone! 
+*/
 }
 
 .hero-content {
