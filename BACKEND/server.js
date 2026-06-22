@@ -63,14 +63,40 @@ try {
 /*-------------------------------------------------------------------------*/
 
 
-// Rotta GET per tutti gli articoli (gestione delle richieste)
+// Rotta GET per tutti gli articoli, con possibilita' di filtro tramite tag
+
+/* Questa rotta serve sia per mostrare tutti gli articoli,
+   sia per filtrare gli articoli collegati a una destinazione. (sono stati uniti)
+   In questo modo posso usare la stessa rotta per la Home e per la sezione Destinazioni. */
 app.get('/api/articoli', (req, res) => {
     fs.readFile('./articoli.json', 'utf8', (err, data) => {
         if (err) {
             return res.status(500).json({ error: "Errore durante la lettura dei dati" });
         }
-        res.json(JSON.parse(data)); /* Conversione testo del file in un oggetto JSON
-                                        (apre il testo e lo legge - parsing)*/
+
+        try {
+            // Trasformiamo il contenuto del file JSON in un array JavaScript
+            const articoli = JSON.parse(data);
+
+            // Recuperiamo il valore del parametro tag dalla query string
+            // Esempio: /api/articoli?tag=Giappone
+            const tagRichiesto = req.query.tag;
+
+            // Se il tag non viene passato, restituiamo tutti gli articoli
+            if (!tagRichiesto) {
+                return res.json(articoli);
+            }
+
+            // Se il tag viene passato, filtriamo gli articoli in base alla destinazione scelta
+            const articoliFiltrati = articoli.filter(articolo =>
+                articolo.tag.toLowerCase() === tagRichiesto.toLowerCase()
+            );
+
+            // Restituiamo al client solo gli articoli che corrispondono al tag richiesto
+            res.json(articoliFiltrati);
+        } catch (error) {
+            res.status(500).json({ error: "Formato JSON non valido" });
+        }
     });
 });
 
