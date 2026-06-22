@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "articoloId": 1,
+    "autore": "Luca",
+    "testo": "Bellissimo articolo, mi hai convinto a partire per la Cambogia!"
+  },
+  {
+    "id": 2,
+    "articoloId": 1,
+    "autore": "Giulia",
+    "testo": "Grazie per la spiegazione, tutto chiarissimo."
+  }
+]

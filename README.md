@@ -51,3 +51,15 @@ Questa divisione permette di distinguere cio' che viene effettivamente implement
 5. Aggiungere una sezione articoli in evidenza o in trend.
 6. Aggiungere commenti e registrazione visitatore semplificata.
 7. Rifinire stile, responsive e presentazione finale.
+
+## Rotte architettura REST
+
+Home / Articoli              =>  GET /api/articoli                 (done)
+Pagina dell'articolo         =>  GET /api/articoli/:id             (done)
+Blog in trend                =>  GET /api/articoli/trending
+Destinazioni / filtri        =>  GET /api/articoli?tag=...
+Commenti visibili            =>  GET /api/commenti                 
+Nuovo commento               =>  POST /api/commenti                
+Registrazione visitatore     =>  POST /api/utenti
+Controllo backend            =>  GET /api/status
+

@@ -49,6 +49,61 @@ app.get('/api/articoli/:id', (req, res) => {
 
 /*---------------------------------------------------------------------------*/
 
+// 1. GET: Legge i commenti (provenienti dal file json)
+
+app.get('/api/commenti', (req, res) => {
+    // fs.readFile legge il file in modo asincrono (non blocca il server mentre cerca i dati)
+    fs.readFile('./commenti.json', 'utf8', (err, data) => {
+        // Se c'è un errore (es. file non trovato), restituisce un errore 500 al client
+        if (err) return res.status(500).json({ error: "Errore lettura" });
+
+        
+        // res.json invia i dati al frontend formattati come oggetto JSON
+        // JSON.parse trasforma la stringa di testo letta dal file in un vero array JavaScript
+        res.json(JSON.parse(data));
+    });
+});
+
+// 2. POST: Aggiunge un nuovo commento
+
+app.post('/api/commenti', (req, res) => {
+
+
+    // 1. Recuperiamo il nuovo commento inviato dal frontend tramite il corpo della richiesta (req.body)
+
+    const nuovoCommento = req.body; // I dati arrivano dal frontend
+
+    fs.readFile('./commenti.json', 'utf8', (err, data) => {
+
+
+        if (err) return res.status(500).json({ error: "Errore lettura" });
+
+        const commenti = JSON.parse(data);
+        // Assegniamo un nuovo ID in automatico
+
+        nuovoCommento.id = commenti.length + 1;
+
+        // Aggiungiamo il nuovo commento all'array
+
+        commenti.push(nuovoCommento);
+
+        // Salviamo tutto il file aggiornato
+
+        fs.writeFile('./commenti.json', JSON.stringify(commenti, null, 2), (err) => {
+
+            if (err) return res.status(500).json({ error: "Errore scrittura" });
+
+            res.status(201).json(nuovoCommento); // Rispondiamo con il commento creato
+
+        });
+    });
+
+});
+
+/*-------------------------------------------------------------------------*/
+
+
+
 /* app.listen mette il server in ascolto sulla porta indicata, 
 in attesa che arrivi una richiesta da parte del client. (il server è pronto) */
 app.listen(PORT, () => {
