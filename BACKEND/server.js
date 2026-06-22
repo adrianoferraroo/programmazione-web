@@ -5,7 +5,29 @@ const PORT = 3000;   // porta di comunicazione
 
 
 /*-------------------------------------------------------------------------*/
+// Rotta GET per ottenere gli articoli in trend
+app.get('/api/articoli/trending', (req, res) => {
+    // Leggiamo tutti gli articoli dal file JSON usato come database della demo
+    fs.readFile('./articoli.json', 'utf8', (err, data) => {
+        if (err) {
+            return res.status(500).json({ error: "Errore durante la lettura dei dati" });
+        }
 
+        try {
+            const articoli = JSON.parse(data);
+
+            const articoliInTrend = articoli
+                .sort((a, b) => b.trendScore - a.trendScore)
+                .slice(0, 10);
+
+            res.json(articoliInTrend);
+        } catch (error) {
+            res.status(500).json({ error: "Formato JSON non valido" });
+        }
+    });
+});
+
+/*-------------------------------------------------------------------------*/
 app.use(express.json());
 
 // Rotta GET per tutti gli articoli (gestione delle richieste)
@@ -18,9 +40,9 @@ app.get('/api/articoli', (req, res) => {
                                         (apre il testo e lo legge - parsing)*/
     });
 });
+/*---------------------------------------------------------------------*/
 
 
-/*-------------------------------------------------------------------------*/
 
 // Rotta GET per un singolo articolo basato sull'ID
 app.get('/api/articoli/:id', (req, res) => {
@@ -74,27 +96,19 @@ app.post('/api/commenti', (req, res) => {
     const nuovoCommento = req.body; // I dati arrivano dal frontend
 
     fs.readFile('./commenti.json', 'utf8', (err, data) => {
-
-
         if (err) return res.status(500).json({ error: "Errore lettura" });
 
         const commenti = JSON.parse(data);
         // Assegniamo un nuovo ID in automatico
-
         nuovoCommento.id = commenti.length + 1;
-
         // Aggiungiamo il nuovo commento all'array
-
         commenti.push(nuovoCommento);
 
         // Salviamo tutto il file aggiornato
-
         fs.writeFile('./commenti.json', JSON.stringify(commenti, null, 2), (err) => {
 
             if (err) return res.status(500).json({ error: "Errore scrittura" });
-
             res.status(201).json(nuovoCommento); // Rispondiamo con il commento creato
-
         });
     });
 
