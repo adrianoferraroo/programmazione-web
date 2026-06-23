@@ -4,13 +4,45 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Adventures of our traveler</title>
+    <link rel="stylesheet" href="style/style.css">
     <link rel="stylesheet" href="style/blog.css">
     
     <script src="script/articoli.js" defer></script>
     <script src="script/trending.js" defer></script>
+
 </head>
+
 <body>
-    <h1>Adventures of our traveler</h1>
+
+    <header id="header" class="header-main">
+    <div class="container">
+        
+        <div class="logo">
+            <img src="assets/icons/logo.png" alt="Travel World">
+            <span>Adventure On The Road</span>
+        </div>
+
+        <nav id="navigation">
+            <ul class="nav-links">
+                <li class="nav-item"><a href="index.html" class="nav-active">HOME</a></li> <!-- MODIFICA-->
+                <li class="nav-item"><a href="blog.html">BLOG</a></li>
+                <li class="nav-item dropdown">
+                <a href="destination.html">DESTINATIONS ▾</a>
+                </li>
+                <li class="nav-item"><a href="index.html#about-section">ABOUT US</a></li>
+                <li class="nav-item"><a href="index.html#contact-section">CONTACT</a></li>
+            </ul>
+        </nav>
+
+        <div class="search-icon">
+            <i class="fas fa-search" alt="cerca"></i>
+        </div>
+
+    </div>
+</header>
+
+<main>
+     <h1>Adventures of our traveler</h1>
 
     <section class="blog-layout">
 
@@ -37,5 +69,6 @@
         </section>
 
     </section>
+</main>
 </body>
 </html>

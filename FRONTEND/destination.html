@@ -3,17 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style/style.css">
      <link rel="stylesheet" href="style/destinazioni.css">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"> 
+    
     <title>Esplora il Mondo</title>
-    <style>
-        .hero-img { width: 100%; height: 300px; object-fit: cover; }
-        .filtri-container { margin: 20px 0; }
-        .btn-destinazione { padding: 10px 20px; cursor: pointer; margin-right: 10px; }
-        #lista-articoli-destinazione { margin-top: 20px; border-top: 2px solid #eee; padding-top: 20px; }
-    </style>
 </head>
 <body>
+<header id="header" class="header-main">
+    <div class="container">
+        
+        <div class="logo">
+            <img src="assets/icons/logo.png" alt="Travel World">
+            <span>Adventure On The Road</span>
+        </div>
 
+        <nav id="navigation">
+            <ul class="nav-links">
+                <li class="nav-item"><a href="index.html" class="nav-active">HOME</a></li> <!-- MODIFICA-->
+                <li class="nav-item"><a href="blog.html">BLOG</a></li>
+                <li class="nav-item dropdown">
+                <a href="destination.html">DESTINATIONS ▾</a>
+                </li>
+                <li class="nav-item"><a href="index.html#about-section">ABOUT US</a></li>
+                <li class="nav-item"><a href="index.html#contact-section">CONTACT</a></li>
+            </ul>
+        </nav>
+
+        <div class="search-icon">
+            <i class="fas fa-search" alt="cerca"></i>
+        </div>
+
+    </div>
+</header>
+
+<main>
     <img src="assets/image/world.png" alt="Mappa del mondo" class="hero-img">
 
     <section id="destinazioni">
@@ -32,5 +56,9 @@
     </section>
 
     <script src="script/filtri.js" defer></script>
+</main>
+    <footer>
+
+    </footer>
 </body>
 </html>

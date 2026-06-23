@@ -35,3 +35,9 @@
     object-fit: cover;
     border-radius: 10px;
 }
+
+/* In blog.css, usa l'ID o il selettore più specifico per forzare la regola */
+body main {
+    margin-top: 0 !important;
+    padding-top: 20px !important;
+}
