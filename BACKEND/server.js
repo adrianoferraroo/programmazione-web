@@ -160,6 +160,10 @@ app.get('/api/commenti', (req, res) => {
 
 // Rotta POST per aggiungere un nuovo commento
 
+/* aggiunta */
+const path = require('path');
+const filePath = path.join(__dirname, 'commenti.json');
+
 app.post('/api/commenti', (req, res) => {
 
     // Recuperiamo il nuovo commento inviato dal frontend tramite il corpo della richiesta (req.body)
